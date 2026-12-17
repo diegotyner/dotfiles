@@ -123,12 +123,15 @@ export NVM_DIR="$HOME/.nvm"
 # My additions
 . "$HOME/.cargo/env"
 
+stty -ixon # Makes C-s not freeze terminal, NEEDED for tmux leader remap
+alias git-quickpush="~/sh-utils/git-quickpush.sh"
+alias devenv="~/sh-utils/tmux_setup.sh" # My beloved. FANTASTIC for quickly ripping tmux sessions
+alias tmux-session="~/sh-utils/tmux-session.sh"
 alias syncvault="~/sh-utils/sync_and_push.sh"
 alias rn-dl="~/sh-utils/download-renamer.sh"
-stty -ixon # Makes C-s not freeze terminal, NEEDED for tmux leader remap
-alias devenv="~/sh-utils/tmux_setup.sh"
-alias tmux-session="~/sh-utils/tmux-session.sh"
-alias git-quickpush="~/sh-utils/git-quickpush.sh"
+
+# Runs my agent sandbox script if it exists
+[ -x "$HOME/agent-sandbox/sandbox.sh" ] && alias sandbox="$HOME/agent-sandbox/sandbox.sh"
 
 mkcd() {
 	mkdir -p "${1}"
@@ -137,41 +140,14 @@ mkcd() {
 
 # alias pdf-image="~/sh-utils/pdf-to-img.sh"
 
+# i only ever want nvim
 alias v="nvim"
 alias vi="nvim"
 alias vim="nvim"
 
-# Navigation
-alias gotocode="cd ~/Coding"
-alias gotodocs="cd ~/Documents"
-# alias gotoai="cd ~/Documents/College_Files/Junior/ECS170"
-# alias gotodln="cd ~/Documents/College_Files/Junior/ECS189G"
-# alias gotosys="cd ~/Documents/College_Files/Junior/NPB163"
-# alias gotodsrd="cd ~/Documents/College_Files/Junior/NPB173"
-alias gotoos="cd ~/Documents/College_Files/Senior/ECS150/"
-alias gotoswe="cd ~/Documents/College_Files/Senior/ECS160/"
-alias gotoalg="cd ~/Documents/College_Files/Senior/ECS122B/"
-alias gotobml="cd ~/Documents/College_Files/Senior/NPB136/"
-
-alias codeos="cd ~/Coding/Classes/Winter26/ECS150/"
-alias codeswe="cd ~/Coding/Classes/Winter26/ECS160/"
-alias codebml="cd ~/Coding/Classes/Winter26/NPB136/"
-
 alias xc="xclip -selection clipboard"
 alias xv="xclip -o"
 
-# Old WSL shortcuts
-# alias gotocode="cd /mnt/c/Users/Diego/OneDrive/Documents/Coding"
-# alias gotolocal="cd /mnt/c/Users/Diego/Local-Docs/"
-# alias gotodiego="cd /mnt/c/Users/Diego"
-# alias gotovault="cd /mnt/c/Users/Diego/Dropbox/Obsidian_Repo/Starter_Vault"
-# move2vault() {
-#     mv "$1"  /mnt/c/Users/diego/Dropbox/Obsidian_Repo/Starter_Vault/Excalidraw/PDF-Annotation
-#     echo "Moved $1 to your Obsidian vault."
-# }
-# idea() {
-#     /mnt/c/Program\ Files/JetBrains/PyCharm\ 2025.1/bin/pycharm64.exe $1
-# }
 PATH="/usr/local/go/bin:$PATH"
 PATH="$PATH:$(go env GOPATH)/bin"
 

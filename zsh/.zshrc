@@ -3,7 +3,7 @@ HISTFILE=~/.zsh_history
 HISTSIZE=1000
 SAVEHIST=2000
 setopt append_history hist_ignore_dups hist_ignore_space
-setopt interactive_comments
+setopt interactive_comments # ignores comments with #. needed for bash compatibility
 
 
 # Keep bash-style keys (zsh switches to vi keys because EDITOR=nvim)
@@ -45,35 +45,26 @@ export NVM_DIR="$HOME/.nvm"
 # My additions
 . "$HOME/.cargo/env"
 
+stty -ixon # Makes C-s not freeze terminal, NEEDED for tmux leader remap
+alias git-quickpush="~/sh-utils/git-quickpush.sh"
+alias devenv="~/sh-utils/tmux_setup.sh" # My beloved. FANTASTIC for quickly ripping tmux sessions
+alias tmux-session="~/sh-utils/tmux-session.sh"
 alias syncvault="~/sh-utils/sync_and_push.sh"
 alias rn-dl="~/sh-utils/download-renamer.sh"
-stty -ixon # Makes C-s not freeze terminal, NEEDED for tmux leader remap
 
-alias devenv="~/sh-utils/tmux_setup.sh"
-alias tmux-session="~/sh-utils/tmux-session.sh"
-alias git-quickpush="~/sh-utils/git-quickpush.sh"
+# Runs my agent sandbox script if it exists
+[ -x "$HOME/agent-sandbox/sandbox.sh" ] && alias sandbox="$HOME/agent-sandbox/sandbox.sh"
+
 
 mkcd() {
 	mkdir -p "${1}"
 	cd "${1}"
 }
 
+# i only ever want nvim
 alias v="nvim"
-
 alias vi="nvim"
 alias vim="nvim"
-
-# Navigation
-alias gotocode="cd ~/Coding"
-alias gotodocs="cd ~/Documents"
-alias gotoos="cd ~/Documents/College_Files/Senior/ECS150/"
-alias gotoswe="cd ~/Documents/College_Files/Senior/ECS160/"
-alias gotoalg="cd ~/Documents/College_Files/Senior/ECS122B/"
-alias gotobml="cd ~/Documents/College_Files/Senior/NPB136/"
-
-alias codeos="cd ~/Coding/Classes/Winter26/ECS150/"
-alias codeswe="cd ~/Coding/Classes/Winter26/ECS160/"
-alias codebml="cd ~/Coding/Classes/Winter26/NPB136/"
 
 alias xc="xclip -selection clipboard"
 alias xv="xclip -o"
