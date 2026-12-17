@@ -3,10 +3,13 @@ HISTFILE=~/.zsh_history
 HISTSIZE=1000
 SAVEHIST=2000
 setopt append_history hist_ignore_dups hist_ignore_space
+setopt interactive_comments
 
 
 # Keep bash-style keys (zsh switches to vi keys because EDITOR=nvim)
 bindkey -e
+bindkey '^[[1;5D' backward-word        # Ctrl+←
+bindkey '^[[1;5C' forward-word         # Ctrl+→
 
 # Completion (replaces the bash_completion block)
 autoload -Uz compinit && compinit
